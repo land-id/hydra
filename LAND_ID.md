@@ -22,6 +22,14 @@ repository, tagged with the short commit SHA. argo-cd's
   hardening.
 - **Dependency bumps** for advisories `govulncheck ./...` reports as reachable,
   and the build pinned to a patched Go toolchain.
+- **Upstream backports.** Preserve unspecified fields on OAuth client updates
+  (`24778dd2`), reduce JWK lock contention (`5b0481b2`), and enforce domain
+  boundaries for wildcard CORS origins (`7f38a72a`). Check wildcard origins
+  before deployment.
+- **Pagination tokens.** `0fa861c8` and `20ea0ffe` use the open-source AEAD
+  helpers from `5964e9d3`. The new reader accepts legacy tokens. Older
+  replicas cannot read new tokens, so clients may need to restart pagination
+  during a rolling upgrade or rollback.
 - This file and the build workflow.
 
 Files we changed carry a "Modified by Land id" note under their license

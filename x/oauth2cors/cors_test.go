@@ -1,5 +1,7 @@
 // Copyright © 2022 Ory Corp
 // SPDX-License-Identifier: Apache-2.0
+//
+// Modified by Land id. See LAND_ID.md.
 
 package oauth2cors_test
 
