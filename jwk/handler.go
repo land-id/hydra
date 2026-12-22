@@ -1,5 +1,7 @@
 // Copyright © 2022 Ory Corp
 // SPDX-License-Identifier: Apache-2.0
+//
+// Modified by Land id. See LAND_ID.md.
 
 package jwk
 
@@ -101,12 +103,9 @@ func (h *Handler) discoverJsonWebKeys(w http.ResponseWriter, r *http.Request) {
 		eg.Go(func() error {
 			k, err := h.r.KeyManager().GetKeySet(ctx, set)
 			if errors.Is(err, x.ErrNotFound) {
-				h.r.Logger().Warnf("JSON Web Key Set %q does not exist yet, generating new key pair...", set)
-				k, err = h.r.KeyManager().GenerateAndPersistKeySet(ctx, set, "", string(jose.RS256), "sig")
-				if err != nil {
-					return err
-				}
-			} else if err != nil {
+				k, err = getOrGenerateKeySet(ctx, h.r, set, "", string(jose.RS256), "sig")
+			}
+			if err != nil {
 				return err
 			}
 			keys[i] = ExcludePrivateKeys(k)

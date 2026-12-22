@@ -1,5 +1,7 @@
 // Copyright © 2023 Ory Corp
 // SPDX-License-Identifier: Apache-2.0
+//
+// Modified by Land id. See LAND_ID.md.
 
 package keysetpagination
 
@@ -8,10 +10,11 @@ import (
 	"reflect"
 
 	"github.com/jmoiron/sqlx/reflectx"
+
 	"github.com/ory/herodot"
 )
 
-var ErrInvalidPaginationToken = herodot.ErrBadRequest.WithReason("invalid pagination token")
+var ErrInvalidPaginationToken = herodot.ErrBadRequest.WithError("invalid pagination token")
 
 type (
 	Paginator struct {
