@@ -1,5 +1,7 @@
 // Copyright © 2022 Ory Corp
 // SPDX-License-Identifier: Apache-2.0
+//
+// Modified by Land id. See LAND_ID.md.
 
 package consent_test
 
@@ -13,6 +15,7 @@ import (
 	"net/http/cookiejar"
 	"net/url"
 	"regexp"
+	"slices"
 	"testing"
 	"time"
 
@@ -20,7 +23,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/tidwall/gjson"
-	"golang.org/x/exp/slices"
 	"golang.org/x/oauth2"
 
 	hydra "github.com/ory/hydra-client-go/v2"
