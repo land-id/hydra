@@ -1,0 +1,20 @@
+# Modified by Land id. See LAND_ID.md.
+
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  request_changes_workflow: true
+  auto_review:
+    enabled: true
+    base_branches:
+      - "^land-id$"
+  path_instructions:
+    - path: "client/**"
+      instructions: >
+        Check that dynamic client registration still omits unset optional
+        fields while preserving populated values. Look for regression tests
+        covering both cases when response serialization changes.
+    - path: ".github/workflows/land-id-*.yml"
+      instructions: >
+        Check that image publishing remains limited to trusted pushes to
+        land-id and that pull requests from forks cannot use write tokens
+        or deployment credentials.
