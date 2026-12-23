@@ -1,6 +1,8 @@
+// Modified by Land id. See LAND_ID.md.
+
 module github.com/ory/x/randx/strength
 
-go 1.26
+go 1.26.0
 
 replace github.com/ory/x => ../..
 
@@ -18,6 +20,6 @@ require (
 	github.com/campoy/embedmd v1.0.0 // indirect
 	github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
-	golang.org/x/image v0.30.0 // indirect
-	golang.org/x/text v0.31.0 // indirect
+	golang.org/x/image v0.41.0 // indirect
+	golang.org/x/text v0.42.0 // indirect
 )
