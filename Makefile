@@ -1,3 +1,5 @@
+# Modified by Land id. See LAND_ID.md.
+
 SHELL=/bin/bash -o pipefail
 
 export PATH 		:= .bin:${PATH}
@@ -87,7 +89,7 @@ PRETTIER_VERSION=$(shell cat package.json | jq -r '.devDependencies["prettier"] 
 # Formats the code
 .PHONY: format
 format: .bin/ory
-	ory dev headers copyright --type=open-source --exclude=internal/httpclient --exclude=oryx
+	ory dev headers copyright --type=open-source --exclude=internal/httpclient --exclude=oryx --exclude=.github/scripts/add-modified-notice.py
 	go tool goimports -w --local github.com/ory .
 	@echo "Prettier Version: $(PRETTIER_VERSION)"
 	npx --package=prettier@$(PRETTIER_VERSION)  prettier . --write
